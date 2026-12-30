@@ -1,32 +1,21 @@
-import java.util.*;
-
 class Solution {
     public int totalFruit(int[] fruits) {
-        Map<Integer, Integer> basket = new HashMap<>();
-
-        int left = 0;
-        int maxFruits = 0;
-
-        for (int right = 0; right < fruits.length; right++) {
-
-            int currentCount = basket.getOrDefault(fruits[right], 0);
-            basket.put(fruits[right], currentCount + 1);
-
-            while (basket.size() > 2) {
-                int fruitCount = basket.get(fruits[left]);
-
-                if (fruitCount == 1) {
-                    basket.remove(fruits[left]);
-                } else {
-                    basket.put(fruits[left], fruitCount - 1);
+        HashMap<Integer,Integer> map=new HashMap<>();
+        int left=0;
+        int maxFruits=Integer.MIN_VALUE;
+        for(int right=0;right<fruits.length;right++){
+            map.put(fruits[right],map.getOrDefault(fruits[right],0)+1);
+            while(map.size()>2){
+                map.put(fruits[left],map.get(fruits[left])-1);
+                if(map.get(fruits[left])==0){
+                    map.remove(fruits[left]);
                 }
-
                 left++;
             }
-
-            maxFruits = Math.max(maxFruits, right - left + 1);
+            int length=right-left+1;
+            maxFruits=Math.max(maxFruits,length);
         }
-
         return maxFruits;
+        
     }
 }
